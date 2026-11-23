@@ -71,8 +71,9 @@ ln -s $(pwd)/nvim ~/.config/nvim
 
 [tasks."configure:pi"]
 run = """
-rm -rf ~/.pi
-ln -s $(pwd)/pi ~/.pi
+rm -rf ~/.pi/agent/settings.json ~/.pi/agent/keybindings.json
+ln -s $(pwd)/pi/agent/settings.json ~/.pi/agent/settings.json
+ln -s $(pwd)/pi/agent/keybindings.json ~/.pi/agent/keybindings.json
 """
 
 [tasks."configure:rex"]
