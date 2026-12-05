@@ -110,6 +110,44 @@ function M.sessions()
   return ret
 end
 
+-- Find both tabs and the client showing the editor. The app's selected tab
+-- is separate from the server-side focus changed by `rex focus`.
+local FOCUS_CONTEXT = [[
+local context = { session_id = rex.session_id }
+for _, b in ipairs(rex.call("session.list_blocks", { session_id = rex.session_id }).blocks or {}) do
+  if b.block_id == rex.args.source then
+    context.source_window = b.window_id
+    context.client = b.owner
+  elseif b.block_id == rex.args.target then
+    context.target_window = b.window_id
+  end
+end
+return context]]
+
+function M:focus()
+  if not rex { "focus", self.rex_block_id } then
+    return
+  end
+
+  local context = rex_json {
+    "do", "-e", FOCUS_CONTEXT, "--json",
+    "source=" .. vim.env.REX_BLOCK, "target=" .. self.rex_block_id,
+  }
+  if not context or not context.session_id or not context.target_window then
+    Util.warn("Could not find the Rex tab for the focused pane")
+    return
+  end
+  if context.source_window == context.target_window then
+    return
+  end
+
+  local cmd = { "do", "session.select", "session_id=" .. context.session_id, "window_id=" .. context.target_window }
+  if not vim.env.REX_CLIENT and type(context.client) == "string" then
+    vim.list_extend(cmd, { "-C", context.client })
+  end
+  rex(cmd)
+end
+
 function M:send(text)
   local function send()
     rex { "send", "-b", self.rex_block_id, text }

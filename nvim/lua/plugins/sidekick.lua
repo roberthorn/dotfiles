@@ -36,6 +36,19 @@ return {
         desc = "Sidekick Toggle CLI",
       },
       {
+        "<c-.>",
+        function()
+          local mux = require("sidekick.config").cli.mux
+          if mux.enabled and mux.backend == "rex" then
+            require("rh.sidekick-rex").focus()
+          else
+            require("sidekick.cli").focus { filter = { attached = true } }
+          end
+        end,
+        desc = "Sidekick Focus Attached Agent",
+        mode = { "n", "t", "i", "x" },
+      },
+      {
         "<leader>ad",
         function()
           require("sidekick.cli").close { name = "pi" }
