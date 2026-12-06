@@ -130,11 +130,15 @@ function M:focus()
   end
 
   local context = rex_json {
-    "do", "-e", FOCUS_CONTEXT, "--json",
-    "source=" .. vim.env.REX_BLOCK, "target=" .. self.rex_block_id,
+    "do",
+    "-e",
+    FOCUS_CONTEXT,
+    "--json",
+    "source=" .. vim.env.REX_BLOCK,
+    "target=" .. self.rex_block_id,
   }
   if not context or not context.session_id or not context.target_window then
-    Util.warn("Could not find the Rex tab for the focused pane")
+    Util.warn "Could not find the Rex tab for the focused pane"
     return
   end
   if context.source_window == context.target_window then

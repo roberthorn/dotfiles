@@ -162,7 +162,7 @@ return {
       })
 
       vim.api.nvim_create_user_command("TreesitterInstallParsers", function()
-        local treesitter = require("nvim-treesitter")
+        local treesitter = require "nvim-treesitter"
         vim.notify(string.format("Installing %d parsers...", #opts.ensure_installed), vim.log.levels.INFO)
         treesitter.install(opts.ensure_installed, { summary = true })
       end, {})

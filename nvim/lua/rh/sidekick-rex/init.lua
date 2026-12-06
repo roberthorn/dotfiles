@@ -30,7 +30,7 @@ function M.focus()
   end
 
   if #panes == 0 then
-    require("sidekick.util").warn("No Sidekick agent attached in Rex")
+    require("sidekick.util").warn "No Sidekick agent attached in Rex"
   elseif #panes == 1 then
     panes[1]:focus()
   else
